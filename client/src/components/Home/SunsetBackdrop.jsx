@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { clamp, detectLowPowerDevice } from "./devicePerformance";
 
 const STARS = [
   { x: "8%", y: "14%", size: 2, opacity: 0.7 },
@@ -20,24 +21,6 @@ const STARS = [
   { x: "86%", y: "32%", size: 1.8, opacity: 0.65 },
   { x: "94%", y: "27%", size: 1.5, opacity: 0.5 },
 ];
-
-const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-
-function detectLowPowerDevice() {
-  if (typeof window === "undefined") return false;
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return true;
-
-  const nav = typeof navigator !== "undefined" ? navigator : null;
-  const conn = nav?.connection || nav?.mozConnection || nav?.webkitConnection;
-  if (conn?.saveData) return true;
-  if (conn?.effectiveType && ["slow-2g", "2g", "3g"].includes(conn.effectiveType)) return true;
-
-  if (typeof nav?.deviceMemory === "number" && nav.deviceMemory <= 2) return true;
-  if (typeof nav?.hardwareConcurrency === "number" && nav.hardwareConcurrency <= 4 && window.innerWidth < 768) {
-    return true;
-  }
-  return false;
-}
 
 export default function SunsetBackdrop() {
   const [isStatic, setIsStatic] = useState(detectLowPowerDevice);
