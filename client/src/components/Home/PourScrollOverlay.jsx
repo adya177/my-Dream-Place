@@ -90,7 +90,7 @@ export default function PourScrollOverlay() {
             preserveAspectRatio="none"
             focusable="false"
           >
-            <path d={WAVE_PATH_BACK} fill="rgba(139, 92, 246, 0.24)" />
+            <path d={WAVE_PATH_BACK} fill="rgba(18, 42, 58, 0.38)" />
           </svg>
           <svg
             className="pour-liquid__wave pour-liquid__wave--front"
@@ -100,9 +100,9 @@ export default function PourScrollOverlay() {
           >
             <defs>
               <linearGradient id="pourWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="rgba(14, 165, 233, 0.34)" />
-                <stop offset="50%" stopColor="rgba(99, 102, 241, 0.38)" />
-                <stop offset="100%" stopColor="rgba(14, 165, 233, 0.34)" />
+                <stop offset="0%" stopColor="rgba(133, 208, 202, 0.26)" />
+                <stop offset="50%" stopColor="rgba(15, 118, 110, 0.34)" />
+                <stop offset="100%" stopColor="rgba(133, 208, 202, 0.26)" />
               </linearGradient>
             </defs>
             <path d={WAVE_PATH_FRONT} fill="url(#pourWaveGrad)" />
