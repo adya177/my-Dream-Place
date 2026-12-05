@@ -14,7 +14,63 @@ body { color:#f4f4f5; background:#09090b; }
 .home-footer footer { margin-top:0; border-color:rgba(255,255,255,.08); color:#a1a1aa; background:#0c0c11; }
 .home-footer footer .text-slate-900 { color:#f4f4f5; }.home-footer footer .text-slate-600 { color:#a1a1aa; }.home-footer footer .text-slate-500 { color:#71717a; }.home-footer footer .text-blue-700 { color:#c4b5fd; }.home-footer footer .hover\:text-blue-900:hover { color:#fff; }.home-footer footer .border-slate-200 { border-color:rgba(255,255,255,.09); }
 .home-page { position:relative; min-height:100vh; overflow:hidden; color:#f4f4f5; background:#09090b; isolation:isolate; }
-.home-page::before { position:absolute; z-index:-1; inset:0; background-image:radial-gradient(ellipse at 16% 4%,rgba(91,54,194,.2),transparent 36rem),radial-gradient(ellipse at 78% 18%,rgba(15,105,177,.14),transparent 33rem),radial-gradient(rgba(255,255,255,.07) .7px,transparent .7px); background-size:auto,auto,28px 28px; content:""; pointer-events:none; mask-image:linear-gradient(to bottom,black 0%,rgba(0,0,0,.5) 58%,transparent 100%); }
+.home-page::before { position:absolute; z-index:0; inset:0; background-image:radial-gradient(ellipse at 16% 4%,rgba(91,54,194,.18),transparent 36rem),radial-gradient(ellipse at 78% 18%,rgba(15,105,177,.12),transparent 33rem),radial-gradient(rgba(255,255,255,.065) .7px,transparent .7px); background-size:auto,auto,28px 28px; content:""; pointer-events:none; mask-image:linear-gradient(to bottom,black 0%,rgba(0,0,0,.5) 58%,transparent 100%); }
+.home-hero,.home-destinations { position:relative; z-index:1; }
+.sunset-sky { position:fixed; z-index:0; inset:0; pointer-events:none; overflow:hidden; contain:strict; }
+.sunset-sky__layer { position:absolute; inset:0; will-change:opacity; }
+.sunset-sky__layer--golden {
+  background:
+    radial-gradient(ellipse 68% 52% at 76% 18%, rgba(251, 191, 36, .24) 0%, rgba(249, 115, 22, .18) 38%, rgba(236, 72, 153, .08) 64%, transparent 100%),
+    linear-gradient(180deg, rgba(49, 26, 86, .58) 0%, rgba(124, 58, 237, .16) 44%, rgba(9, 9, 11, .92) 100%);
+  opacity:1;
+}
+.sunset-sky__layer--dusk {
+  background:
+    radial-gradient(ellipse 75% 56% at 62% 38%, rgba(139, 92, 246, .28) 0%, rgba(99, 102, 241, .18) 46%, rgba(14, 165, 233, .08) 72%, transparent 100%),
+    linear-gradient(180deg, rgba(17, 15, 39, .86) 0%, rgba(46, 16, 101, .34) 55%, rgba(9, 9, 11, .97) 100%);
+  opacity:0;
+}
+.sunset-sky__layer--night {
+  background:
+    radial-gradient(ellipse 55% 40% at 80% 16%, rgba(103, 232, 249, .09) 0%, rgba(99, 102, 241, .08) 45%, transparent 100%),
+    linear-gradient(180deg, #05050a 0%, #09090b 65%, #09090b 100%);
+  opacity:0;
+}
+.sunset-sky__stars { position:absolute; inset:0 0 28% 0; opacity:0; will-change:opacity; }
+.sunset-sky__star { position:absolute; border-radius:999px; background:#e2e8f0; box-shadow:0 0 8px rgba(196, 181, 253, .75); }
+.sunset-sky__moon {
+  position:absolute; top:14%; right:13%; width:46px; height:46px; border-radius:50%; opacity:0;
+  background:transparent; box-shadow:-12px 6px 0 0 #e0e7ff, -14px 6px 26px rgba(167, 139, 250, .45);
+  will-change:transform, opacity;
+}
+.sunset-sky__sun {
+  position:absolute; z-index:1; top:11%; right:17%; width:150px; height:150px;
+  transform:translate3d(0, 0, 0); will-change:transform, opacity;
+}
+.sunset-sky__sun-halo {
+  position:absolute; inset:-75%; border-radius:50%;
+  background:radial-gradient(circle, rgba(251, 191, 36, .42) 0%, rgba(249, 115, 22, .22) 38%, rgba(168, 85, 247, .08) 68%, transparent 78%);
+}
+.sunset-sky__sun-core {
+  position:absolute; inset:14%; border-radius:50%;
+  background:radial-gradient(circle at 38% 35%, #fef3c7 0%, #fbbf24 38%, #f97316 78%, rgba(236, 72, 153, .85) 100%);
+  box-shadow:0 0 55px rgba(251, 191, 36, .55), 0 0 110px rgba(249, 115, 22, .35);
+}
+.sunset-sky__horizon-glow {
+  position:absolute; z-index:1; right:0; bottom:0; left:0; height:38vh;
+  background:radial-gradient(ellipse 70% 80% at 72% 100%, rgba(249, 115, 22, .28) 0%, rgba(168, 85, 247, .16) 45%, transparent 78%);
+  will-change:opacity;
+}
+.sunset-sky__ridge { position:absolute; z-index:2; right:0; bottom:-1px; left:0; width:100%; height:clamp(95px, 16vh, 170px); }
+.sunset-sky--static .sunset-sky__layer--golden { opacity:.75; }
+.sunset-sky--static .sunset-sky__layer--dusk { opacity:.55; }
+.sunset-sky--static .sunset-sky__layer--night { opacity:0; }
+.sunset-sky--static .sunset-sky__sun { transform:translate3d(1vw, 18vh, 0); opacity:.92; }
+.sunset-sky--static .sunset-sky__stars { opacity:.35; }
+.sunset-sky--static .sunset-sky__moon { opacity:0; }
+.sunset-sky--static .sunset-sky__horizon-glow { opacity:.75; }
+.home-page--static .home-hero__glow,.home-page--static .home-hero-art__frame img { animation:none !important; }
+@media (max-width:767px) { .sunset-sky__sun { right:8%; width:112px; height:112px; } .sunset-sky__moon { right:10%; width:36px; height:36px; } }
 .home-hero { min-height:620px; padding-top:clamp(4rem,9vw,8rem); }
 .home-hero__glow { position:absolute; z-index:-1; width:24rem; height:24rem; border-radius:50%; opacity:.33; filter:blur(95px); pointer-events:none; animation:home-glow-float 13s ease-in-out infinite alternate; }
 .home-hero__glow--one { top:8rem; left:-12rem; background:#7439db; }.home-hero__glow--two { top:2rem; right:14%; background:#1769bb; animation-delay:-5s; }
